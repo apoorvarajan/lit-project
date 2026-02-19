@@ -7,6 +7,13 @@
 import {LitElement, html, css} from 'lit';
 import {customElement, property} from 'lit/decorators.js';
 
+import { ButtonDefinition } from "@fabric-msft/fabric-web";
+ButtonDefinition.define();
+
+import { setTheme, fabricLightTheme } from "@fabric-msft/theme";
+
+setTheme(fabricLightTheme);
+
 /**
  * An example element.
  *
@@ -43,6 +50,7 @@ export class MyElement extends LitElement {
       <button @click=${this._onClick} part="button">
         Click Count: ${this.count}
       </button>
+      <fabric-button appearance="primary" shape="rounded" size="medium" type="button">Hello Fabric Button</fabric-button>
       <slot></slot>
     `;
   }
